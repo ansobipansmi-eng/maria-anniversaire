@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyeux Anniversaire Maria Kabongo Meta 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 2rem 1rem;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(255,255,255,0.3);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 2rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.4s, box-shadow 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    button {
+      background: #ff4081;
+      color: white;
+      border: none;
+      outline: none;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin-bottom: 2rem;
+    }
+
+    button:hover {
+      background: #f50057;
+      transform: scale(1.05);
+    }
+
+    .letter {
+      max-width: 700px;
+      margin: 2rem auto;
+      background: rgba(255,255,255,0.85);
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      line-height: 1.7;
+      font-size: 1.1rem;
+      color: #444;
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .show {
+      display: block;
+      animation: fadeIn 1.5s forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    footer {
+      padding: 1rem;
+      background: rgba(255,255,255,0.3);
+      color: #fff;
+    }
+
+    /* Animation de fond avec des cœurs */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ff6b81;
+      animation: fall 6s linear infinite;
+      opacity: 0.8;
+      font-size: 20px;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💖 Joyeux Anniversaire Maria Kabongo Meta 💖</h1>
+  </header>
+
+  <section class="gallery">
+    <!-- Remplace les src par les liens de vraies photos -->
+    <img src="maria1.jpg" alt="Maria 1"/>
+    <img src="maria2.jpg" alt="Maria 2"/>
+    <img src="maria3.jpg" alt="Maria 3"/>
+    <img src="maria4.jpg" alt="Maria 4"/>
+    <img src="maria5.jpg" alt="Maria 5"/>
+    <img src="maria6.jpg" alt="Maria 6"/>
+    <img src="maria8.jpg" alt="Maria 7"/>
+    <img src="IMG-20251111-WA0020.jpg" alt="Maria8">
+  </section>
+
+  <button id="showLetter">🎉 Joyeux Anniversaire 🎉</button>
+
+  <div class="letter" id="letter">
+    <h2>💌 Ma chère Maria 💌</h2>
+    <p>
+      En ce jour si spécial, je voulais te rappeler à quel point tu es une
+      personne extraordinaire. 🌸  
+      Ta gentillesse, ta lumière et ton sourire rendent ce monde tellement plus beau !
+    </p>
+    <p>
+      Que cette nouvelle année de ta vie te comble de joie, de réussite,
+      d'amour et de rires infinis 💕.
+    </p>
+    <p>
+      Continue de briller comme tu le fais, et que tous tes rêves deviennent réalité.
+    </p>
+    <p style="margin-top:1rem;">
+      Avec toute mon affection,  
+      <strong>Joyeux anniversaire Maria Kabongo Meta 🎂🎁</strong> 💖
+    </p>
+  </div>
+
+  <footer>
+    Fait avec ❤️ spécialement pour toi, Maria.
+  </footer>
+
+  <script>
+    // Afficher la lettre quand on clique sur le bouton
+    const button = document.getElementById('showLetter');
+    const letter = document.getElementById('letter');
+
+    button.addEventListener('click', () => {
+      letter.classList.toggle('show');
+      if (letter.classList.contains('show')) {
+        button.textContent = '💞 Fermer la lettre 💞';
+      } else {
+        button.textContent = '🎉 Joyeux Anniversaire 🎉';
+      }
+    });
+
+    // Création d'animations de cœurs qui tombent
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = `${Math.random() * 20 + 10}px`;
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
